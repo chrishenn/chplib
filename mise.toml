@@ -4,7 +4,7 @@ powershell = "latest"
 uv = "latest"
 
 [tasks.release]
-description = "tag and push a release"
+description = "Bump ver, tag, and push a release (versions are immutable on Powershell Gallery)"
 shell = "pwsh -c"
 alias = "r"
 run_windows = '''
