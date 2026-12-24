@@ -2,6 +2,7 @@ function autologin (
     [parameter(Mandatory = $true)][ValidateNotNullOrEmpty()][string] $user,
     [parameter(Mandatory = $true)][ValidateNotNullOrEmpty()][string] $pass
 ) {
+    # todo: print success/fail
     $key = 'HKLM:\Software\Microsoft\Windows NT\CurrentVersion\Winlogon'
     rprop $key 'DefaultUserName' 'String' "$user"
     rprop $key 'DefaultPassword' 'String' "$pass"

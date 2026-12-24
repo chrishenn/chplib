@@ -1,4 +1,6 @@
 function update_all {
+    # todo: this is wholesale broken when called from unattend, with hresult 'update content requested not available'
+    # todo: verify and print some status report here, since pswindowsupdate says nothing
     write-host -f c 'update'
     start-service wuauserv
 
@@ -15,7 +17,7 @@ function update_all {
     if (-not (Get-Module -ListAvailable PSWindowsUpdate)) {
         Install-Module PSWindowsUpdate -force -SkipPublisherCheck
     }
-    Import-Module PSWindowsUpdate
+    Import-Module -force PSWindowsUpdate
 
     $loops = 10
     while ($loops -ge 0) {
