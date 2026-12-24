@@ -1,7 +1,7 @@
 [tools]
-"pipx:bump-my-version" = "latest"
-powershell = "latest"
-uv = "latest"
+"pipx:bump-my-version" = { version = "latest", lazy = true}
+powershell = { version = "latest", lazy = true}
+uv = { version = "latest", lazy = true}
 
 [tasks.release]
 description = "Bump ver, tag, and push a release (versions are immutable on Powershell Gallery)"
