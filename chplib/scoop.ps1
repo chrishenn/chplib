@@ -69,9 +69,10 @@ function scoop_base (
 ) {
     if (-not (inst_gcm scoop)) {
         write-host -f c 'scoop_base: installing scoop'
-        iex "& {$(irm get.scoop.sh -useb)} -RunAsAdmin"
+        iex "& {$(irm get.scoop.sh)} -RunAsAdmin"
     }
     if ($basepkgs) {
+        write-host -f c 'scoop_base: installing scoop basepkgs'
         scoop_app $basepkgs -best_effort
     }
     scoop config aria2-warning-enabled false

@@ -1,9 +1,11 @@
 . $psscriptroot\types.ps1
 
 function path_reload {
-    $mach = [Environment]::GetEnvironmentVariable('path', 'Machine')
-    $user = [Environment]::GetEnvironmentVariable('path', 'User')
-    $env:path = $mach + ";" + $user
+    # note: does not guarantee any ordering is preserved
+    $mach = [Environment]::GetEnvironmentVariable('path', 'Machine').split(";")
+    $user = [Environment]::GetEnvironmentVariable('path', 'User').split(";")
+    $joined = ($mach + $user) | select-object -unique
+    $env:path = $joined -join ';'
 }
 
 function path_ls (
@@ -14,7 +16,7 @@ function path_ls (
             $env:path.split(";")
         }
         default {
-            [Environment]::GetEnvironmentVariable('path', $cnt).split(";")
+            [Environment]::GetEnvironmentVariable('path', [string]$cnt).split(";")
         }
     }
 }
@@ -28,7 +30,7 @@ function path_in (
             $env:path.split(";").contains("$val")
         }
         default {
-            [Environment]::GetEnvironmentVariable('path', $cnt).split(";").contains("$val")
+            [Environment]::GetEnvironmentVariable('path', [string]$cnt).split(";").contains("$val")
         }
     }
 }
@@ -49,9 +51,9 @@ function path_add (
             $env:path = $vals -join ';'
         }
         default {
-            $vals = [Environment]::GetEnvironmentVariable('path', $cnt).split(";")
+            $vals = [Environment]::GetEnvironmentVariable('path', [string]$cnt).split(";")
             $vals = $vals + $val
-            [Environment]::SetEnvironmentVariable('path', $vals -join ';', $cnt)
+            [Environment]::SetEnvironmentVariable('path', $vals -join ';', [string]$cnt)
         }
     }
 }
@@ -70,13 +72,17 @@ function path_rm (
             $env:path = $vals -join ';'
         }
         default {
-            $vals = [Environment]::GetEnvironmentVariable('path', $cnt).split(";")
+            $vals = [Environment]::GetEnvironmentVariable('path', [string]$cnt).split(";")
             $vals = $vals | ? {$_ -ne $val}
-            [Environment]::SetEnvironmentVariable('path', $vals -join ';', $cnt)
+            [Environment]::SetEnvironmentVariable('path', $vals -join ';', [string]$cnt)
         }
     }
 }
 
-
-
-
+function path_add_reg {
+    # debuggin
+    $key = 'HKCU:\Environment'
+    (get-itemproperty $key).path.split(';')
+    $key = 'HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Environment'
+    (get-itemproperty $key).path.split(';')
+}
