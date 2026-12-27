@@ -74,3 +74,7 @@ git push
 git tag -a "v$ver" -m "v$ver" 
 git push --tags
 ```
+
+## todo
+
+- autostart entry toggling

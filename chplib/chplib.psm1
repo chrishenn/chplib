@@ -33,6 +33,7 @@ $fnames = @(
 'path_in'
 'path_add'
 'path_rm'
+'path_add_reg'
 'proc'
 'pwr_unhide'
 'pwr_throttling'
