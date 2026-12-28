@@ -12,13 +12,13 @@
 RootModule = 'chplib.psm1'
 
 # Version number of this module.
-ModuleVersion = '0.0.18'
+ModuleVersion = '0.0.19'
 
 # Supported PSEditions
 # CompatiblePSEditions = @()
 
 # ID used to uniquely identify this module
-GUID = 'dbc0d189-cf2b-488e-9b80-28a9482f3fcc'
+GUID = 'bb053cb4-ae1e-471f-9724-27ed0b68d218'
 
 # Author of this module
 Author = 'chrishenn'
