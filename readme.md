@@ -42,8 +42,7 @@ inspect them.
 tag and push a release
 
 ```pwsh
-# - manually bump the release version in the `version` file
-# - tag and push a release
+# bump version file, tag and push a release
 mise release
 ```
 

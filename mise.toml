@@ -1,7 +1,7 @@
 [tools]
 "pipx:bump-my-version" = { lazy = true, lazy_bins = ["bump-my-version"], version = "latest" }
-powershell = { version = "latest", lazy = true}
-uv = { version = "latest", lazy = true}
+powershell = { version = "latest", lazy = true }
+uv = { version = "latest", lazy = true }
 
 [tasks.release]
 description = "Bump ver, tag, and push a release (versions are immutable on Powershell Gallery)"
@@ -9,7 +9,7 @@ shell = "pwsh -c"
 alias = "r"
 run_windows = '''
 $ver = bump-my-version show --increment patch new_version
-if (! $ver) {return 1}
+if (! $ver) {exit 1}
 echo $ver > ./version
 pwsh -c ./build.ps1
 git add -A
